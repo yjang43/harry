@@ -1,0 +1,1179 @@
+{
+ "format": "harry-behavior-config",
+ "version": 1,
+ "start_hour": 8,
+ "tick_s": 0.5,
+ "commitment": 0.15,
+ "noise_sigma": 0.05,
+ "softmax_T": 0.1,
+ "softmax_top": 3,
+ "followup_decay_s": 30,
+ "max_repeats": 3,
+ "arrive_m": 0.15,
+ "circadian": {
+  "peaks_h": [
+   7,
+   21.5
+  ],
+  "extra_h": [],
+  "sigma_h": 1.5,
+  "min": 0.5,
+  "max": 2
+ },
+ "demo": {
+  "bout_scale": 0.3,
+  "legible": {
+   "sit_cap_s": 18,
+   "cap_actions": [
+    "SIT_WATCH",
+    "LOAF"
+   ],
+   "micro_every_s": [
+    5,
+    10
+   ],
+   "micro_actions": [
+    "SIT_WATCH",
+    "LOAF"
+   ],
+   "stalk_commit_s": 3,
+   "still_mps": 0.03,
+   "wiggle_min_s": 0.4,
+   "gather_s": [
+    0.35,
+    0.5
+   ],
+   "swat_idle_s": 2.0,
+   "pounce_min_m": 0.5,
+   "pounce_plan_p": 0.5,
+   "pounce_standoff_m": 0.65,
+   "bat_standoff_m": 0.24,
+   "reapproach_m": 0.13,
+   "tap_still_s": 0.25,
+   "tap_wait_max_s": 0.5,
+   "tap_flick_mps": 0.3,
+   "tap_min_s": 2.0
+  },
+  "actions": [
+   "SLEEP",
+   "LOAF",
+   "SIT_WATCH",
+   "GROOM"
+  ],
+  "variety": {
+   "k": 2.0,
+   "free_share": 0.25,
+   "tau_s": 600
+  },
+  "greet": {
+   "approach_m": 1.0,
+   "curve_m": 0.35,
+   "sniff_s": 1.2,
+   "rub_s": 2.5,
+   "sit_angle_deg": 35,
+   "blink_after_s": 1.5,
+   "total_s": 10
+  }
+ },
+ "classes": {
+  "SLEEP": "lying",
+  "LOAF": "lying",
+  "SIT_WATCH": "sitting",
+  "STAND_ALERT": "standing",
+  "STRETCH": "standing",
+  "GROOM": "grooming",
+  "LOCOMOTE": "active",
+  "EAT": "eating",
+  "DRINK": "eating",
+  "EXPLORE": "standing",
+  "SOCIAL": "standing",
+  "HIDE": "lying",
+  "HELD": "held",
+  "PLAY": "active"
+ },
+ "target_budget": {
+  "lying": 0.367,
+  "sitting": 0.366,
+  "standing": 0.127,
+  "eating": 0.055,
+  "grooming": 0.055,
+  "active": 0.028,
+  "scratching": 0.0012,
+  "littering": 0.0004
+ },
+ "drives": {
+  "fatigue": {
+   "init": 0.3,
+   "rise_per_h": 0.15
+  },
+  "groom_urge": {
+   "init": 0.2,
+   "rise_per_h": 0.4
+  },
+  "curiosity": {
+   "init": 0.4,
+   "rise_per_h": 0.2
+  },
+  "social": {
+   "init": 0.3,
+   "rise_per_h": 0.05
+  },
+  "hunger": {
+   "init": 0.3,
+   "rise_per_h": 0.4
+  },
+  "thirst": {
+   "init": 0.2,
+   "rise_per_h": 0.1
+  },
+  "fear": {
+   "init": 0,
+   "rise_per_h": 0,
+   "half_life_h": 0.0333
+  },
+  "annoyance": {
+   "init": 0,
+   "rise_per_h": 0,
+   "half_life_h": 0.0167
+  },
+  "tolerance": {
+   "init": 1,
+   "rise_per_h": 2.0
+  },
+  "bond": {
+   "init": 0.5,
+   "rise_per_h": 0
+  },
+  "play_drive": {
+   "init": 0.3,
+   "rise_per_h": 0.2
+  }
+ },
+ "actions": {
+  "SLEEP": {
+   "base": 1.2,
+   "circ_k": -0.5,
+   "spot": "bed",
+   "interruptible": "events",
+   "curves": {
+    "fatigue": {
+     "type": "logistic",
+     "mid": 0.5,
+     "slope": 12
+    }
+   },
+   "effects": {
+    "fatigue": -0.45,
+    "groom_urge": 0.05,
+    "curiosity": 0
+   },
+   "exit_below": {
+    "fatigue": 0.08
+   },
+   "bout": {
+    "median_s": 2400,
+    "p90_s": 6000
+   },
+   "motion_tags": [
+    "sleep_curled",
+    "sleep_curled",
+    "sleep_side"
+   ],
+   "breath_per_min": 18,
+   "followups": {
+    "STRETCH": 0.75,
+    "GROOM": 0.25
+   },
+   "pre_phase": {
+    "name": "settle",
+    "class": "standing",
+    "motion_tag": "stand",
+    "bout": {
+     "median_s": 10,
+     "p90_s": 18,
+     "min_s": 5,
+     "max_s": 20
+    }
+   },
+   "mid_phase": {
+    "name": "resettle",
+    "class": "standing",
+    "motion_tag": "stand",
+    "every": {
+     "median_s": 1800,
+     "p90_s": 2400,
+     "min_s": 1200,
+     "max_s": 3000
+    },
+    "bout": {
+     "median_s": 15,
+     "p90_s": 25,
+     "min_s": 10,
+     "max_s": 30
+    }
+   }
+  },
+  "LOAF": {
+   "base": 0.52,
+   "circ_k": -0.5,
+   "interruptible": "events",
+   "curves": {
+    "fatigue": {
+     "type": "logistic",
+     "mid": 0.3,
+     "slope": 8
+    }
+   },
+   "effects": {
+    "fatigue": 0,
+    "curiosity": 0.3
+   },
+   "exit_below": {
+    "fatigue": 0.05
+   },
+   "bout": {
+    "median_s": 900,
+    "p90_s": 2700
+   },
+   "motion_tags": [
+    "loaf",
+    "sphinx"
+   ],
+   "breath_per_min": 22,
+   "followups": {
+    "STRETCH": 0.5,
+    "GROOM": 0.2
+   },
+   "pre_phase": {
+    "name": "settle",
+    "class": "standing",
+    "motion_tag": "stand",
+    "bout": {
+     "median_s": 10,
+     "p90_s": 18,
+     "min_s": 5,
+     "max_s": 20
+    }
+   },
+   "mid_phase": {
+    "name": "resettle",
+    "class": "standing",
+    "motion_tag": "stand",
+    "every": {
+     "median_s": 1800,
+     "p90_s": 2400,
+     "min_s": 1200,
+     "max_s": 3000
+    },
+    "bout": {
+     "median_s": 15,
+     "p90_s": 25,
+     "min_s": 10,
+     "max_s": 30
+    }
+   }
+  },
+  "SIT_WATCH": {
+   "base": 0.6,
+   "spot": "window",
+   "interruptible": true,
+   "curves": {
+    "curiosity": {
+     "type": "linear",
+     "a": 0.6,
+     "b": 0.5
+    },
+    "fatigue": {
+     "type": "linear",
+     "a": 1,
+     "b": -0.4
+    }
+   },
+   "effects": {
+    "curiosity": 0.2
+   },
+   "bout": {
+    "median_s": 240,
+    "p90_s": 900
+   },
+   "motion_tags": [
+    "sit"
+   ],
+   "breath_per_min": 25,
+   "followups": {
+    "STAND_ALERT": 0.2
+   },
+   "variants": [
+    {
+     "p": 0.15,
+     "spot_kinds": [
+      "window"
+     ],
+     "motion_tag": "stand_watch",
+     "class": "standing"
+    }
+   ],
+   "mid_phase": {
+    "name": "shift",
+    "class": "standing",
+    "motion_tag": "stand",
+    "every": {
+     "median_s": 150,
+     "p90_s": 300
+    },
+    "bout": {
+     "median_s": 15,
+     "p90_s": 30,
+     "min_s": 5,
+     "max_s": 45
+    }
+   }
+  },
+  "STAND_ALERT": {
+   "base": 0.65,
+   "interruptible": true,
+   "curves": {
+    "curiosity": {
+     "type": "logistic",
+     "mid": 0.5,
+     "slope": 6
+    }
+   },
+   "effects": {
+    "curiosity": -1.5
+   },
+   "bout": {
+    "median_s": 8,
+    "p90_s": 30
+   },
+   "motion_tags": [
+    "stand"
+   ],
+   "breath_per_min": 28,
+   "followups": {
+    "LOCOMOTE": 0.15,
+    "SIT_WATCH": 0.1
+   }
+  },
+  "LOCOMOTE": {
+   "base": 0.45,
+   "circ_k": 1,
+   "interruptible": "events",
+   "curves": {
+    "curiosity": {
+     "type": "logistic",
+     "mid": 0.55,
+     "slope": 8
+    },
+    "fatigue": {
+     "type": "linear",
+     "a": 1,
+     "b": -0.6
+    }
+   },
+   "effects": {
+    "fatigue": 0.4,
+    "curiosity": -3
+   },
+   "speed_mps": 0.45,
+   "bout": {
+    "median_s": 10,
+    "p90_s": 20
+   },
+   "motion_tags": [
+    "walk"
+   ],
+   "breath_per_min": 30,
+   "followups": {
+    "SIT_WATCH": 0.15,
+    "STAND_ALERT": 0.1,
+    "EXPLORE": 0.3
+   },
+   "look_phase": {
+    "name": "look",
+    "class": "standing",
+    "motion_tag": "stand",
+    "bout": {
+     "median_s": 4,
+     "p90_s": 8,
+     "min_s": 2,
+     "max_s": 10
+    }
+   },
+   "patrol_max": 3,
+   "wander_kind": null
+  },
+  "GROOM": {
+   "base": 0.75,
+   "interruptible": "events",
+   "curves": {
+    "groom_urge": {
+     "type": "logistic",
+     "mid": 0.6,
+     "slope": 10
+    }
+   },
+   "effects": {
+    "groom_urge": -6
+   },
+   "exit_below": {
+    "groom_urge": 0.03
+   },
+   "bout": {
+    "median_s": 120,
+    "p90_s": 360
+   },
+   "motion_tags": [
+    "groom_paw_face",
+    "groom_flank"
+   ],
+   "breath_per_min": 25,
+   "followups": {
+    "LOAF": 0.15,
+    "SIT_WATCH": 0.1
+   }
+  },
+  "STRETCH": {
+   "base": 0,
+   "followup_only": true,
+   "interruptible": false,
+   "effects": {},
+   "bout": {
+    "median_s": 4,
+    "p90_s": 8,
+    "min_s": 2,
+    "max_s": 12
+   },
+   "motion_tags": [
+    "stretch_front",
+    "yawn"
+   ],
+   "breath_per_min": 25,
+   "followups": {
+    "LOCOMOTE": 0.2,
+    "GROOM": 0.15
+   }
+  },
+  "EAT": {
+   "base": 1.0,
+   "circ_profile": "feeding",
+   "circ_k": 1,
+   "spot": "bowl",
+   "interruptible": "events",
+   "curves": {
+    "hunger": {
+     "type": "logistic",
+     "mid": 0.6,
+     "slope": 10
+    }
+   },
+   "effects": {
+    "hunger": -7.0,
+    "thirst": 0.5
+   },
+   "exit_below": {
+    "hunger": 0.05
+   },
+   "bout": {
+    "median_s": 220,
+    "p90_s": 400
+   },
+   "motion_tags": [
+    "eat"
+   ],
+   "breath_per_min": 25,
+   "followups": {
+    "GROOM": 0.2,
+    "DRINK": 0.2
+   },
+   "pre_phase": {
+    "name": "approach_sniff",
+    "class": "eating",
+    "motion_tag": "eat",
+    "bout": {
+     "median_s": 8,
+     "p90_s": 15,
+     "min_s": 3,
+     "max_s": 20
+    }
+   }
+  },
+  "DRINK": {
+   "base": 0.8,
+   "spot": "water",
+   "interruptible": "events",
+   "curves": {
+    "thirst": {
+     "type": "logistic",
+     "mid": 0.6,
+     "slope": 10
+    }
+   },
+   "effects": {
+    "thirst": -30.0
+   },
+   "exit_below": {
+    "thirst": 0.03
+   },
+   "bout": {
+    "median_s": 30,
+    "p90_s": 90
+   },
+   "motion_tags": [
+    "drink"
+   ],
+   "breath_per_min": 25,
+   "followups": {
+    "GROOM": 0.15
+   }
+  },
+  "EXPLORE": {
+   "base": 0.9,
+   "interruptible": true,
+   "curves": {
+    "curiosity": {
+     "type": "logistic",
+     "mid": 0.5,
+     "slope": 6
+    },
+    "novelty": {
+     "type": "linear",
+     "a": 0.0,
+     "b": 1.0
+    }
+   },
+   "effects": {
+    "curiosity": -2.0
+   },
+   "novelty_use": 0.6,
+   "bout": {
+    "median_s": 15,
+    "p90_s": 60
+   },
+   "motion_tags": [
+    "sniff",
+    "explore_paw"
+   ],
+   "breath_per_min": 28,
+   "followups": {
+    "LOCOMOTE": 0.1,
+    "SIT_WATCH": 0.05
+   }
+  },
+  "SOCIAL": {
+   "base": 0.7,
+   "needs_user": true,
+   "interruptible": true,
+   "curves": {
+    "social": {
+     "type": "logistic",
+     "mid": 0.6,
+     "slope": 8
+    }
+   },
+   "effects": {
+    "social": -3.0
+   },
+   "approach_m": 0.7,
+   "hold_s": [
+    6,
+    12
+   ],
+   "approach_speed_mps": 0.5,
+   "bout": {
+    "median_s": 60,
+    "p90_s": 300
+   },
+   "motion_tags": [
+    "rub",
+    "sit_near"
+   ],
+   "breath_per_min": 25,
+   "followups": {
+    "GROOM": 0.1,
+    "SIT_WATCH": 0.05
+   }
+  },
+  "HIDE": {
+   "base": 1.2,
+   "spot": "hide",
+   "approach_speed_mps": 1.5,
+   "interruptible": "events",
+   "requires_above": {
+    "fear": 0.2
+   },
+   "curves": {
+    "fear": {
+     "type": "logistic",
+     "mid": 0.35,
+     "slope": 10
+    }
+   },
+   "exit_below": {
+    "fear": 0.1
+   },
+   "bout": {
+    "median_s": 60,
+    "p90_s": 600
+   },
+   "motion_tags": [
+    "crouch"
+   ],
+   "breath_per_min": 35,
+   "followups": {
+    "GROOM": 0.3
+   }
+  },
+  "HELD": {
+   "base": 0,
+   "event_only": true,
+   "interruptible": false,
+   "effects": {
+    "annoyance": 30.0
+   },
+   "bout": {
+    "median_s": 1000000000.0,
+    "p90_s": 2000000000.0
+   },
+   "motion_tags": [
+    "held"
+   ],
+   "breath_per_min": 30
+  },
+  "PLAY": {
+   "base": 1.15,
+   "circ_k": 1,
+   "needs_toy": true,
+   "interruptible": "events",
+   "reach_m": 0.62,
+   "curves": {
+    "play_drive": {
+     "type": "logistic",
+     "mid": 0.5,
+     "slope": 8
+    },
+    "toy_appeal": {
+     "type": "linear",
+     "a": 0.0,
+     "b": 1.0
+    },
+    "fatigue": {
+     "type": "linear",
+     "a": 1.0,
+     "b": -0.8
+    }
+   },
+   "effects": {
+    "play_drive": -4.0,
+    "fatigue": 0.3
+   },
+   "exit_below": {
+    "play_drive": 0.05
+   },
+   "bout": {
+    "median_s": 180,
+    "p90_s": 600
+   },
+   "motion_tags": [
+    "play"
+   ],
+   "breath_per_min": 35,
+   "sequence": [
+    {
+     "name": "watch",
+     "class": "standing",
+     "motion_tag": "play_watch",
+     "bout": {
+      "median_s": 3,
+      "p90_s": 6,
+      "min_s": 1.5,
+      "max_s": 8
+     }
+    },
+    {
+     "name": "stalk",
+     "class": "active",
+     "motion_tag": "stalk",
+     "bout": {
+      "median_s": 4,
+      "p90_s": 8,
+      "min_s": 1,
+      "max_s": 12
+     }
+    },
+    {
+     "name": "wiggle",
+     "class": "active",
+     "motion_tag": "butt_wiggle",
+     "bout": {
+      "median_s": 1.5,
+      "p90_s": 3,
+      "min_s": 0.5,
+      "max_s": 4
+     },
+     "p": 0.9
+    },
+    {
+     "name": "pounce",
+     "class": "active",
+     "motion_tag": "pounce",
+     "event": "pounce",
+     "bout": {
+      "median_s": 1,
+      "p90_s": 2,
+      "min_s": 0.5,
+      "max_s": 3
+     },
+     "p": 0.5
+    },
+    {
+     "name": "bat",
+     "class": "active",
+     "motion_tag": "bat",
+     "event": "bat_toy",
+     "bout": {
+      "median_s": 4,
+      "p90_s": 10,
+      "min_s": 1,
+      "max_s": 20
+     },
+     "p": 0.7
+    },
+    {
+     "name": "reset",
+     "class": "standing",
+     "motion_tag": "stand",
+     "bout": {
+      "median_s": 1.5,
+      "p90_s": 2.5,
+      "min_s": 0.8,
+      "max_s": 3
+     }
+    }
+   ],
+   "sequence_restart": 1,
+   "followups": {
+    "GROOM": 0.3,
+    "LOAF": 0.2
+   }
+  }
+ },
+ "spots": [
+  {
+   "name": "sofa",
+   "kinds": [
+    "bed"
+   ],
+   "pos": [
+    -3.3,
+    0,
+    -1.9
+   ],
+   "weight": 1,
+   "facing": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "bed",
+   "kinds": [
+    "bed"
+   ],
+   "pos": [
+    2.5,
+    0,
+    -1.7
+   ],
+   "weight": 1,
+   "facing": [
+    -1,
+    0
+   ]
+  },
+  {
+   "name": "window_living",
+   "kinds": [
+    "window"
+   ],
+   "pos": [
+    -4.1,
+    0,
+    1.9
+   ],
+   "weight": 1,
+   "facing": [
+    -1,
+    1
+   ]
+  },
+  {
+   "name": "cat_tree",
+   "kinds": [
+    "window",
+    "perch"
+   ],
+   "pos": [
+    -0.7,
+    0,
+    -2.1
+   ],
+   "weight": 0.8,
+   "facing": [
+    0,
+    -1
+   ],
+   "height_m": 1.2
+  },
+  {
+   "name": "window_bedroom",
+   "kinds": [
+    "window"
+   ],
+   "pos": [
+    3.1,
+    0,
+    2.1
+   ],
+   "weight": 0.7,
+   "facing": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "rug",
+   "kinds": [
+    "poi"
+   ],
+   "pos": [
+    -2.2,
+    0,
+    0.2
+   ],
+   "weight": 1
+  },
+  {
+   "name": "wardrobe",
+   "kinds": [
+    "poi"
+   ],
+   "pos": [
+    1.2,
+    0,
+    -2.1
+   ],
+   "weight": 0.6
+  },
+  {
+   "name": "desk",
+   "kinds": [
+    "poi",
+    "perch"
+   ],
+   "pos": [
+    2.9,
+    0,
+    0.3
+   ],
+   "weight": 0.6,
+   "height_m": 0.75
+  },
+  {
+   "name": "food_bowl",
+   "kinds": [
+    "bowl"
+   ],
+   "pos": [
+    -0.7,
+    0,
+    2.0
+   ],
+   "weight": 1,
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "water_bowl",
+   "kinds": [
+    "water"
+   ],
+   "pos": [
+    -1.1,
+    0,
+    2.2
+   ],
+   "weight": 1,
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "kitchen_corner",
+   "kinds": [
+    "poi"
+   ],
+   "pos": [
+    -1.8,
+    0,
+    2.2
+   ],
+   "weight": 1
+  },
+  {
+   "name": "under_bed",
+   "kinds": [
+    "hide"
+   ],
+   "pos": [
+    2.5,
+    0,
+    -2.2
+   ],
+   "weight": 1,
+   "facing": [
+    0,
+    1
+   ]
+  },
+  {
+   "name": "behind_sofa",
+   "kinds": [
+    "hide"
+   ],
+   "pos": [
+    -3.9,
+    0,
+    -2.2
+   ],
+   "weight": 1,
+   "facing": [
+    1,
+    0
+   ]
+  }
+ ],
+ "rooms": [
+  {
+   "name": "living",
+   "min": [
+    -4.5,
+    -2.5
+   ],
+   "max": [
+    0,
+    2.5
+   ]
+  },
+  {
+   "name": "bedroom",
+   "min": [
+    0,
+    -2.5
+   ],
+   "max": [
+    3.5,
+    2.5
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "name": "door",
+   "rooms": [
+    "living",
+    "bedroom"
+   ],
+   "pos": [
+    0,
+    0,
+    1.6
+   ]
+  }
+ ],
+ "novelty": {
+  "init": 0.5,
+  "regen_per_h": 0.1
+ },
+ "circadian_profiles": {
+  "feeding": {
+   "peaks_h": [
+    7.5,
+    19.0
+   ],
+   "extra_h": [],
+   "sigma_h": 1.0,
+   "min": 0.6,
+   "max": 2.0
+  }
+ },
+ "interaction": {
+  "name_call_approach_p": 0.1,
+  "head_tilt_p": 0.15,
+  "slow_blink_window_s": 60,
+  "slow_blink_return_p": 0.6,
+  "drop_fear": 0.6,
+  "squirm_annoyance": 0.6,
+  "belly_trap_p": 0.3,
+  "over_tolerance_annoyance_per_s": 0.15,
+  "pet_zones": {
+   "liked": {
+    "tolerance_per_s": 0.03,
+    "annoyance_per_s": 0.0
+   },
+   "neutral": {
+    "tolerance_per_s": 0.05,
+    "annoyance_per_s": 0.01
+   },
+   "disliked": {
+    "tolerance_per_s": 0.15,
+    "annoyance_per_s": 0.2
+   },
+   "belly": {
+    "tolerance_per_s": 0.15,
+    "annoyance_per_s": 0.2
+   }
+  },
+  "look_back": {
+   "every_s": [
+    30,
+    90
+   ],
+   "dur_s": [
+    1,
+    2
+   ],
+   "react_s": [
+    0.3,
+    0.8
+   ],
+   "camera_move_m": 0.3,
+   "blink_p": 0.2
+  }
+ },
+ "play": {
+  "habituation_per_bout": 0.3,
+  "habituation_tau_min": 30,
+  "rebound_window_s": 600,
+  "rebound_bonus": 0.3,
+  "motion_factor": {
+   "static": 0.35,
+   "toward": 0.4,
+   "erratic": 1.0,
+   "away": 1.0
+  },
+  "lure_drive": 0.15,
+  "lure_bonus": 0.5
+ },
+ "toys": [
+  {
+   "name": "ball",
+   "pos": [
+    -2.0,
+    0,
+    -0.6
+   ],
+   "motion": "static"
+  }
+ ],
+ "vocal": {
+  "greet_trill_p": 0.5,
+  "call_reply_p": 0.1,
+  "call_chirp_p": 0.1,
+  "beg_p": 0.8,
+  "held_meow_p": 0.3,
+  "bowl_meow_p": 0.5,
+  "bowl_empty_h": 4,
+  "window_chatter_per_min": 0.1,
+  "prey_chatter_p": 0.3,
+  "hiss_p": 0.6,
+  "growl_p": 0.15,
+  "growl_annoyance": 0.85,
+  "cap_active_10min": 6,
+  "cap_idle_10min": 1,
+  "cooldown_s": {
+   "default": 5,
+   "chatter": 120,
+   "meow_beg": 5,
+   "hiss": 10,
+   "growl": 6,
+   "meow_held": 6
+  }
+ },
+ "viewer": {
+  "notice_m": 1.5,
+  "react_s": [
+   0.2,
+   0.6
+  ],
+  "look_s": [
+   1.5,
+   3.0
+  ],
+  "glance_every_s": [
+   3.0,
+   6.0
+  ],
+  "ignore_task_p": 0.15,
+  "still_mps": 0.1,
+  "still_s": 2.0,
+  "low_h": 0.9,
+  "come_min_m": 0.8,
+  "come_max_m": 3.0,
+  "come_check_s": 4.0,
+  "come_p": 0.2,
+  "come_cooldown_s": 60,
+  "come_stop_m": 0.45,
+  "come_blink_p": 0.2,
+  "come_speed_mps": 0.35,
+  "come_curve_m": 0.12,
+  "cancel_mps": 0.4,
+  "hold_s": [
+   6.0,
+   12.0
+  ],
+  "rush_mps": 1.0,
+  "rush_m": 1.2,
+  "rush_cooldown_s": 6.0,
+  "peek_s": [
+   3.0,
+   6.0
+  ],
+  "peek_look_s": [
+   1.5,
+   2.5
+  ],
+  "return_after_s": [
+   10.0,
+   20.0
+  ],
+  "return_m": 1.3,
+  "return_speed_mps": 0.25,
+  "calm_s": 10.0,
+  "fear_tau_s": 30.0,
+  "fear_floor": 0.1,
+  "push_mps": 0.5,
+  "push_m": 0.8,
+  "back_m": 0.65,
+  "back_fear": 0.15,
+  "back_cooldown_s": 4.0,
+  "call_p": 0.55,
+  "call_p_max": 0.85,
+  "call_play_ignore_p": 0.7,
+  "call_chirp_p": 0.3,
+  "far_every_s": [
+   8.0,
+   15.0
+  ],
+  "far_look_s": [
+   1.0,
+   2.0
+  ],
+  "face_turn_deg": 100,
+  "face_within_deg": 60,
+  "spot_turn_deg": 45
+ }
+}

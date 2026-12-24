@@ -1,0 +1,69 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "start": [
+  0.03,
+  -0.2
+ ],
+ "views": [
+  {
+   "name": "rug",
+   "label": "Rug",
+   "image": "view_rug.webp",
+   "depth": "depth_rug.bin",
+   "o": [
+    -0.25,
+    1.25,
+    1.75
+   ],
+   "at": [
+    0.03,
+    0.12,
+    -0.2
+   ],
+   "fov": 42
+  },
+  {
+   "name": "window",
+   "label": "Window",
+   "image": "view_window.webp",
+   "depth": "depth_window.bin",
+   "o": [
+    -0.25,
+    0.95,
+    0.75
+   ],
+   "at": [
+    0.12,
+    0.22,
+    -1.6
+   ],
+   "fov": 46
+  },
+  {
+   "name": "sofa",
+   "label": "Sofa",
+   "image": "view_sofa.webp",
+   "depth": "depth_sofa.bin",
+   "o": [
+    0.52,
+    1.05,
+    0.35
+   ],
+   "at": [
+    -0.75,
+    0.22,
+    -0.5
+   ],
+   "fov": 50
+  }
+ ],
+ "area": [
+  -0.6,
+  -2.15,
+  0.55,
+  0.6
+ ]
+}

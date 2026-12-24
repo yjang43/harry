@@ -1,0 +1,15 @@
+{
+  "name": "Harry",
+  "short_name": "Harry",
+  "description": "Harry, a live 3D cat you can pet, pick up and call.",
+  "start_url": "index.html?interact=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#16130f",
+  "theme_color": "#16130f",
+  "icons": [
+    { "src": "icon_192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
