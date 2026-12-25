@@ -12,6 +12,8 @@
    0.45
   ],
   "box": "sofa",
-  "side": 0
+  "side": 0,
+  "sleep_reach": 0.25,
+  "front_margin": 0.02
  }
 ]

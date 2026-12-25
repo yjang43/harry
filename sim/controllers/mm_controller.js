@@ -571,7 +571,7 @@ class Core {
     // ?legs=stillground (kim 2026-12-23, jason; tommy's light soak: Harry hovered 6.7 cm up, legs tucked, 7-14 s after SIT_WATCH -> stand): a still
     // standing request (< 0.1 m/s) never lands on a frame with no paw on the floor. After a sit exit the stand search ping-ponged between
     // video/r2v01_s1 frames 54-60 and their mirror (labelled stand, a falling-into-sit crouch, contacts 0000, pelvis 0.16-0.19 > the 60 % guard)
-    // (v2, same evening: tommy's u1_v43 seed 4 still hovered t714-720, root 0.17, paws 5.5-8 cm up. The search landed on video/r2v05_s0
+    // (v2, same evening: tommy's roomB_v43 seed 4 still hovered t714-720, root 0.17, paws 5.5-8 cm up. The search landed on video/r2v05_s0
     // frame 239 / 240 (+ mirror: one paw flag still set, so allowed) and the CONTINUATION then played 241-248, the same no-contact
     // falling-into-sit crouch; the next search jumped back to 239 of the other side, for 6 s. Now any still request also skips frames
     // that reach an air frame within AIR_LOOK frames (airSoon), and step() re-searches at once before playing into one (airNext))
@@ -3245,6 +3245,9 @@ export function createController(skeleton, opts = {}) {
       }
       if (st.netTo) { if (!core.jump && core.supportY < 0.005 / st.s) st.netTo = null; else input = { ...input, jump: { to: st.netTo }, locomotion_goal: null }; }
     }
+    // opts.perchFix (kim 2026-12-24, jason/jack post-freeze): a carry or a relocate forgets the last jump, so asking again for the same
+    // takeoff -> seat hop (same key) starts it instead of reporting it done at once ("clean hop-up miss": surface = seat, him on the floor)
+    if (opts.perchFix && (held || core.reloc || core.heldRoot) && (core.jumpDone || st.lastJumpKey !== "-")) { core.jumpDone = null; st.lastJumpKey = "-"; }
     // (the canonical take-off the body clearance leaves alone: the locomotion goal while a jump is requested)
     st.jumpGoal = input.jump?.to && input.locomotion_goal ? [(input.locomotion_goal[0] - st.origin[0]) / st.s, 0, (input.locomotion_goal[2] - st.origin[2]) / st.s] : null;
     if (input.jump?.to && !held) {            // off-mesh link: jump once to `to` (world), report arrived when done
@@ -3364,6 +3367,15 @@ export function createController(skeleton, opts = {}) {
     const settled = !moving && (core.action ? core.actW >= 1 : core.db.A.state[core.i] === stateIdx || (wantAct === "stretch" && core.oneShotDone));
     let arrived = !input.locomotion_goal || (dist < 0.15 && !moving);
     if (input.jump?.to) arrived = !core.jump && core.jumpDone === st.lastJumpKey;
+    // opts.perchFix: ctl.jumpInfo = { key, state: pending | started | done | refused, t, reason } for the light mind (jack): it re-issues on
+    // "refused" (asked, not started after 3 s) and takes a jump waypoint as done only on "done" with its key
+    if (opts.perchFix && input.jump?.to) {
+      const k = input.jump.to.map((x) => x.toFixed(3)).join(","), J = ctl.jumpInfo?.key === k ? ctl.jumpInfo : null;
+      if (core.jump?.key === k) ctl.jumpInfo = { key: k, state: "started", t: J?.state === "started" ? J.t : core.t, reason: null };
+      else if (!core.jump && core.jumpDone === k && st.lastJumpKey === k) ctl.jumpInfo = { key: k, state: "done", t: J?.state === "done" ? J.t : core.t, reason: null };
+      else if (!J || J.state === "done" || J.state === "started") ctl.jumpInfo = { key: k, state: "pending", t: core.t, reason: null };
+      else if (J.state === "pending" && core.t - J.t > 3) ctl.jumpInfo = { key: k, state: "refused", t: core.t, reason: held ? "held" : core.jump ? "other_jump" : core.action ? "action" : core.inter ? "inter" : "stale" };
+    }
     const stName = ["stand", "sit", "lie"][st.cur.state] ?? "stand";
     let tag = st.cur.state === 0 ? (st.cur.speed > 0.8 ? "trot" : st.cur.speed > 0.05 ? "walk" : "stand") : stName;
     if (core.action && core.actW > 0.5) tag = core.action;
